@@ -19,7 +19,7 @@ module.exports = defineConfig({
   outputDir: 'test-results',
   use: {
     baseURL: environment.baseURL,
-    headless: environment.headless,
+  headless: process.env.CI ? true : false,
     permissions: [],
     actionTimeout: 15000,
     navigationTimeout: 60000,

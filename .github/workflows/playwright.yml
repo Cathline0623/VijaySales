@@ -6,16 +6,19 @@ on:
     inputs:
       run_all:
         description: 'Run ALL VijaySales specs'
+        required: false
         type: boolean
         default: false
 
       vijay_sales:
         description: 'Run VijaySales.spec.js'
+        required: false
         type: boolean
         default: false
 
       price_sorting:
         description: 'Run VijaySalesPriceSorting.spec.js'
+        required: false
         type: boolean
         default: false
 
@@ -25,7 +28,7 @@ jobs:
     timeout-minutes: 60
 
     container:
-      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
 
     steps:
       - name: Checkout Repository
@@ -70,7 +73,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Upload Test Results
+      - name: Upload Test Results and Traces
         if: always()
         uses: actions/upload-artifact@v4
         with:
