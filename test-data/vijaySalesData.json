@@ -1,0 +1,15 @@
+{
+  "searchTerm": "speaker",
+  "relevantProductTerms": [
+    "speaker",
+    "soundbar"
+  ],
+  "priceSortingSearchTerm": "Airfryers",
+  "priceSortingBrand": "Ninja",
+  "priceSortingOption": "Price: High to Low",
+  "pincode": "600083",
+  "expectedAddToCartMessage": "1 item added to cart successfully",
+  "successMessageWaitMs": 3000,
+  "checkoutWaitMs": 6000,
+  "pincodeAttempts": 3
+}
