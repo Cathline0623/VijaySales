@@ -1,0 +1,83 @@
+
+name: VijaySales Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_all:
+        description: 'Run ALL VijaySales specs'
+        required: false
+        type: boolean
+        default: false
+
+      vijay_sales:
+        description: 'Run VijaySales.spec.js'
+        required: false
+        type: boolean
+        default: false
+
+      price_sorting:
+        description: 'Run VijaySalesPriceSorting.spec.js'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Selected Specs
+        shell: bash
+        run: |
+          SPECS=()
+
+          if [[ "${{ inputs.run_all }}" == "true" ]]; then
+            npx playwright test --project=chromium --workers=2
+            exit $?
+          fi
+
+          [[ "${{ inputs.vijay_sales }}" == "true" ]] && SPECS+=("tests/VijaySales.spec.js")
+
+          [[ "${{ inputs.price_sorting }}" == "true" ]] && SPECS+=("tests/VijaySalesPriceSorting.spec.js")
+
+          if [ ${#SPECS[@]} -eq 0 ]; then
+            echo "Please select at least one spec."
+            exit 1
+          fi
+
+          npx playwright test "${SPECS[@]}" --project=chromium --workers=2
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: VijaySales-Playwright-Report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: VijaySales-Test-Results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 30
