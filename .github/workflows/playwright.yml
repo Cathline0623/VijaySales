@@ -64,7 +64,7 @@ jobs:
 
           npx playwright test "${SPECS[@]}" --project=chromium --workers=2
 
-      - name: Upload Playwright Report
+      - name: Upload Playwright HTML Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -73,7 +73,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Upload Test Results
+      - name: Upload Test Results and Traces
         if: always()
         uses: actions/upload-artifact@v4
         with:
